@@ -1,0 +1,28 @@
+[project]
+name = "md-to-epub"
+version = "0.1.0"
+description = "Convert Markdown files (with code, tables, and Mermaid diagrams) to EPUB"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+     "beautifulsoup4>=4.15.0",
+     "ebooklib>=0.20",
+     "markdown>=3.10.3",
+     "pygments>=2.21.0",
+     "requests>=2.34.2",
+]
+
+[project.scripts]
+md2epub = "md_to_epub.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["md_to_epub"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.16.3",
+]
